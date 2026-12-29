@@ -19,13 +19,15 @@ def main():
     db = DBManager("airplanes", params)
     for country, count in db.get_countries_and_aeroplanes_count():
         print(f"Страна: {country}, Самолетов: {count}")
+    list_aeroplanes = db.get_all_aeroplanes()
+    print(f"Список всех воздушных судов: {list_aeroplanes}")
     avg_speed = db.get_avg_speed()
     print(f"Средняя скорость по всем самолетам: {avg_speed}")
-    list_aeroplanes = db.get_all_aeroplanes()
-    print(f"список всех воздушных судов: {list_aeroplanes}")
     aeroplanes = db.get_aeroplanes_with_higher_speed()
-    print(f"самолеты, у котороых скорость выше средней: {aeroplanes}")
-
+    print(f"Самолеты, у которых скорость выше средней: {aeroplanes}")
+    airplanes_callsign = db.get_aeroplanes_with_keyword("AN")
+    for plane in airplanes_callsign:
+        print(f"Самолеты, в позывном, которых содержится 'AN': {plane}")
 
 if __name__ == "__main__":
     main()

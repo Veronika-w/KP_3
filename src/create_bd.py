@@ -70,6 +70,6 @@ class DBManager:
                 "SELECT * FROM aeroplanes WHERE callsign ILIKE %s ORDER BY callsign;",
                 (f"%{keyword}%",),
             )
-            result = cur.fetchall()
+            airplanes_callsign = cur.fetchall()
         conn.close()
-        return result
+        return airplanes_callsign
